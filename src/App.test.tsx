@@ -19,3 +19,33 @@ describe("app route scaffold", () => {
     ).toBeInTheDocument();
   });
 });
+function renderAt(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>
+  );
+}
+
+describe("routing", () => {
+  it("shows the main navigation links", () => {
+    renderAt("/");
+    expect(screen.getByRole("link", { name: "Tasks" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Calendar" })).toBeInTheDocument();
+  });
+
+  it("reads the due date from the new task URL", () => {
+    renderAt("/tasks/new?due=2026-12-01");
+    expect(screen.getByText(/2026-12-01/)).toBeInTheDocument();
+  });
+
+  it("ignores an invalid due date", () => {
+    renderAt("/tasks/new?due=abc");
+    expect(screen.getByText(/none/)).toBeInTheDocument();
+  });
+
+  it("reads the task id from the detail URL", () => {
+    renderAt("/tasks/abc123");
+    expect(screen.getByText(/abc123/)).toBeInTheDocument();
+  });
+});

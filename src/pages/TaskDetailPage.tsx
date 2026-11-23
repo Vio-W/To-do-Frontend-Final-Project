@@ -1,3 +1,12 @@
+import { useParams } from "react-router-dom";
+
 export default function TaskDetailPage() {
-  return <h1>Task details</h1>;
+  const { id } = useParams();
+
+  return (
+    <section>
+      <h1>Task detail</h1>
+      <p>Task id: {id}</p>
+    </section>
+  );
 }
