@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
@@ -28,6 +29,18 @@ function renderAt(path: string) {
 }
 
 describe("routing", () => {
+  it("toggles the mobile menu button", async () => {
+  renderAt("/");
+  const button = screen.getByRole("button", { name: /open menu/i });
+  expect(button).toHaveAttribute("aria-expanded", "false");
+
+  await userEvent.click(button);
+
+  expect(screen.getByRole("button", { name: /close menu/i })).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+});
   it("shows the main navigation links", () => {
     renderAt("/");
     expect(screen.getByRole("link", { name: "Tasks" })).toBeInTheDocument();
