@@ -12,15 +12,18 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<PlaceholderPage title="Today" />} />
-        <Route path="tasks" element={<PlaceholderPage title="Tasks" />} />
         <Route
-          path="calendar"
-          element={<PlaceholderPage title="Calendar" />}
+          path="upcoming"
+          element={<PlaceholderPage title="Upcoming" />}
+        />
+        <Route
+          path="completed"
+          element={<PlaceholderPage title="Completed" />}
         />
         <Route path="categories" element={<CategoryPage />} />
         <Route
-          path="settings"
-          element={<PlaceholderPage title="Settings" />}
+          path="profile"
+          element={<PlaceholderPage title="Profile" />}
         />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

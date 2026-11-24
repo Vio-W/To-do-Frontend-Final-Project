@@ -12,3 +12,18 @@ export function makeId(prefix = "item"): string {
 
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
+
+export function formatDate(
+  date: string | null,
+  options: Intl.DateTimeFormatOptions = {
+    month: "short",
+    day: "numeric",
+  },
+): string {
+  if (!date) return "No due date";
+
+  const parsed = new Date(`${date}T00:00:00`);
+  if (Number.isNaN(parsed.getTime())) return "Invalid date";
+
+  return new Intl.DateTimeFormat(undefined, options).format(parsed);
+}
