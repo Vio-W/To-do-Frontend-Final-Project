@@ -1,8 +1,9 @@
 # Nudge
 
-Nudge is a mobile-first task manager built with React, TypeScript, and Vite.
-It includes Today, Upcoming, Completed, Categories, and Profile views, with
-tasks and preferences persisted in the browser.
+Nudge is a frontend-only, mobile-first task manager built with React, JavaScript,
+and Vite. It includes Today, Upcoming, Completed, Categories, and Profile views.
+Tasks, categories, preferences, and demo account data are stored in the
+browser's `localStorage`; there is no backend.
 
 ## Features
 
@@ -11,17 +12,20 @@ tasks and preferences persisted in the browser.
 - View today's progress and upcoming tasks
 - Browse completed tasks grouped by completion date
 - Create and search categories, with active task counts
-- View task and category stats
+- View task and category statistics
 - Toggle dark mode and notification preference
 - Responsive sidebar and mobile bottom navigation
 
 ## Tech stack
 
-React 19, TypeScript, Vite, React Router, Vitest, and Testing Library.
+React 19, JavaScript, Vite, React Router, Vitest, and Testing Library.
 Application state is managed by React Context and persisted with `localStorage`.
-The CSS in `src/styles/` is a small starter theme; Tailwind CSS is not installed
-or configured, so it can be added later without replacing an existing Tailwind
-setup.
+The CSS in `src/styles/` provides the app's styling; Tailwind CSS is not
+installed or configured.
+
+Authentication is a frontend demo only. Account data, including passwords, is
+stored in `localStorage`, so it is not suitable for real accounts or sensitive
+data.
 
 ## Getting started
 
@@ -35,42 +39,48 @@ npm run build
 npm run preview
 ```
 
+There are currently no test files in the project. `npm test` runs Vitest and
+exits successfully when no tests are found.
+
 ## Routes
 
-| Route | Page |
-|---|---|
-| `/` | Today |
-| `/upcoming` | Upcoming |
-| `/completed` | Completed |
-| `/categories` | Category list |
-| `/categories/:id` | Category detail |
-| `/profile` | Profile and preferences |
-| `*` | Not found |
+| Route | Page | Access |
+|---|---|---|
+| `/login` | Log in | Public |
+| `/signup` | Create an account | Public |
+| `/` | Today | Signed in |
+| `/upcoming` | Upcoming | Signed in |
+| `/completed` | Completed | Signed in |
+| `/categories` | Categories | Signed in |
+| `/categories/:id` | Category detail | Signed in |
+| `/profile` | Profile and preferences | Signed in |
+| `*` | Not found | — |
 
-Tasks can be added from Today, Upcoming, or a category. Select a task to edit or
-delete it.
+Tasks can be added from Today, Upcoming, or a category. Select a task to edit
+or delete it.
 
 ## Project structure
 
 ```text
 src/
-  components/   Shared layout, task form, task item, and task list
-  context/      Task, category, and settings providers
+  components/   Shared layout, route guard, task form, task item, and task list
+  context/      Auth, task, category, and settings providers
   hooks/        Context hooks and localStorage persistence
-  pages/        Route-level views
-  styles/       Starter design tokens and component styles
-  test/         Vitest setup and tests
-  types/        Shared task, category, and settings types
+  pages/        Route-level views, including login and signup
+  styles/       Design tokens and component styles
+  test/         Vitest setup
   utils/        Date helpers, IDs, and seed data
 ```
 
 ## Data and persistence
 
-Tasks, categories, and settings are stored under `todo.tasks`,
-`todo.categories`, and `todo.settings` in `localStorage`. View statistics and
-category task counts are derived from the stored task list.
+Tasks, categories, settings, the current user, and demo accounts are stored in
+`localStorage` under `todo.tasks`, `todo.categories`, `todo.settings`,
+`todo.user`, and `todo.accounts`. View statistics and category task counts are
+derived from the stored task list.
 
 ## Deployment
 
 Build with `npm run build`; the production output is in `dist`. `vercel.json`
-and `public/_redirects` provide SPA route fallbacks for common hosts.
+and `public/_redirects` provide SPA route fallbacks for Vercel and hosts that
+support the `_redirects` convention.

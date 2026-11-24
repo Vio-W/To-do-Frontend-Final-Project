@@ -1,0 +1,14 @@
+import { jsx as _jsx } from "react/jsx-runtime";
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import App from "./App";
+import { AuthProvider } from "./context/AuthContext";
+import { CategoriesProvider } from "./context/CategoriesContext";
+import { SettingsProvider } from "./context/SettingsContext";
+import { TasksProvider } from "./context/TasksContext";
+import "./styles/tokens.css";
+import "./styles/layout.css";
+import "./styles/tasks.css";
+import "./styles/views.css";
+ReactDOM.createRoot(document.getElementById("root")).render(_jsx(React.StrictMode, { children: _jsx(AuthProvider, { children: _jsx(BrowserRouter, { children: _jsx(SettingsProvider, { children: _jsx(CategoriesProvider, { children: _jsx(TasksProvider, { children: _jsx(App, {}) }) }) }) }) }) }));
