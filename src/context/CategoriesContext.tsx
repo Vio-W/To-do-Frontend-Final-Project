@@ -1,11 +1,11 @@
-import { createContext, useCallback, useContext, useMemo } from "react";
+import { createContext, useCallback, useMemo } from "react";
 import type { ReactNode } from "react";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import type { Category } from "../types";
 import { createId } from "../utils/id";
 import { seedCategories } from "../utils/seedData";
 
-interface CategoriesContextValue {
+export interface CategoriesContextValue {
   categories: Category[];
   getCategory: (id: string | null) => Category | undefined;
   addCategory: (name: string, color: string) => Category;
@@ -13,58 +13,52 @@ interface CategoriesContextValue {
   deleteCategory: (id: string) => void;
 }
 
-const CategoriesContext = createContext<CategoriesContextValue | undefined>(
-  undefined,
-);
+export const CategoriesContext = createContext<CategoriesContextValue | null>(null);
 
 export function CategoriesProvider({ children }: { children: ReactNode }) {
   const [categories, setCategories] = useLocalStorage<Category[]>(
-    "nudge.categories",
-    seedCategories,
+    "todo.categories",
+    seedCategories
   );
 
   const getCategory = useCallback(
-    (id: string | null) =>
-      id === null ? undefined : categories.find((category) => category.id === id),
-    [categories],
+    (id: string | null) => categories.find((c) => c.id === id),
+    [categories]
   );
 
   const addCategory = useCallback(
     (name: string, color: string) => {
-      const category: Category = { id: createId(), name: name.trim(), color };
+      const trimmedName = name.trim();
+      if (!trimmedName) {
+        throw new Error("Category name cannot be empty");
+      }
+
+      const category: Category = { id: createId(), name: trimmedName, color };
       setCategories((prev) => [...prev, category]);
       return category;
     },
-    [setCategories],
+    [setCategories]
   );
 
   const updateCategory = useCallback(
     (id: string, changes: Partial<Omit<Category, "id">>) => {
       setCategories((prev) =>
-        prev.map((category) =>
-          category.id === id ? { ...category, ...changes } : category,
-        ),
+        prev.map((c) => (c.id === id ? { ...c, ...changes } : c))
       );
     },
-    [setCategories],
+    [setCategories]
   );
 
   const deleteCategory = useCallback(
     (id: string) => {
-      setCategories((prev) => prev.filter((category) => category.id !== id));
+      setCategories((prev) => prev.filter((c) => c.id !== id));
     },
-    [setCategories],
+    [setCategories]
   );
 
   const value = useMemo(
-    () => ({
-      categories,
-      getCategory,
-      addCategory,
-      updateCategory,
-      deleteCategory,
-    }),
-    [categories, getCategory, addCategory, updateCategory, deleteCategory],
+    () => ({ categories, getCategory, addCategory, updateCategory, deleteCategory }),
+    [categories, getCategory, addCategory, updateCategory, deleteCategory]
   );
 
   return (
@@ -72,12 +66,4 @@ export function CategoriesProvider({ children }: { children: ReactNode }) {
       {children}
     </CategoriesContext.Provider>
   );
-}
-
-export function useCategories(): CategoriesContextValue {
-  const context = useContext(CategoriesContext);
-  if (!context) {
-    throw new Error("useCategories must be used inside a CategoriesProvider");
-  }
-  return context;
 }

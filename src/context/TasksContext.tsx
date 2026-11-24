@@ -1,11 +1,11 @@
-import {createContext,useCallback, useContext, useMemo} from "react";
+import { createContext, useCallback, useMemo } from "react";
 import type { ReactNode } from "react";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import type { NewTask, Task, TaskChanges } from "../types";
 import { createId } from "../utils/id";
 import { seedTasks } from "../utils/seedData";
 
-interface TasksContextValue {
+export interface TasksContextValue {
   tasks: Task[];
   getTask: (id: string) => Task | undefined;
   addTask: (input: NewTask) => Task;
@@ -15,10 +15,10 @@ interface TasksContextValue {
   clearCategory: (categoryId: string) => void;
 }
 
-const TasksContext = createContext<TasksContextValue | undefined>(undefined);
+export const TasksContext = createContext<TasksContextValue | null>(null);
 
 export function TasksProvider({ children }: { children: ReactNode }) {
-  const [tasks, setTasks] = useLocalStorage<Task[]>("nudge.tasks", seedTasks);
+  const [tasks, setTasks] = useLocalStorage<Task[]>("todo.tasks", seedTasks);
 
   const getTask = useCallback(
     (id: string) => tasks.find((task) => task.id === id),
@@ -27,8 +27,14 @@ export function TasksProvider({ children }: { children: ReactNode }) {
 
   const addTask = useCallback(
     (input: NewTask) => {
+      const title = input.title.trim();
+      if (!title) {
+        throw new Error("Task title cannot be empty");
+      }
+
       const task: Task = {
         ...input,
+        title,
         id: createId(),
         completed: false,
         createdAt: new Date().toISOString(),
@@ -59,7 +65,15 @@ export function TasksProvider({ children }: { children: ReactNode }) {
     (id: string) => {
       setTasks((prev) =>
         prev.map((task) =>
-          task.id === id ? { ...task, completed: !task.completed } : task,
+          task.id === id
+            ? {
+                ...task,
+                completed: !task.completed,
+                completedAt: task.completed
+                  ? undefined
+                  : new Date().toISOString(),
+              }
+            : task,
         ),
       );
     },
@@ -70,7 +84,9 @@ export function TasksProvider({ children }: { children: ReactNode }) {
     (categoryId: string) => {
       setTasks((prev) =>
         prev.map((task) =>
-          task.categoryId === categoryId ? { ...task, categoryId: null } : task,
+          task.categoryId === categoryId
+            ? { ...task, categoryId: null }
+            : task,
         ),
       );
     },
@@ -87,16 +103,18 @@ export function TasksProvider({ children }: { children: ReactNode }) {
       toggleTask,
       clearCategory,
     }),
-    [tasks, getTask, addTask, updateTask, deleteTask, toggleTask, clearCategory],
+    [
+      tasks,
+      getTask,
+      addTask,
+      updateTask,
+      deleteTask,
+      toggleTask,
+      clearCategory,
+    ],
   );
 
-  return <TasksContext.Provider value={value}>{children}</TasksContext.Provider>;
-}
-
-export function useTasks(): TasksContextValue {
-  const context = useContext(TasksContext);
-  if (!context) {
-    throw new Error("useTasks must be used inside a TasksProvider");
-  }
-  return context;
+  return (
+    <TasksContext.Provider value={value}>{children}</TasksContext.Provider>
+  );
 }
