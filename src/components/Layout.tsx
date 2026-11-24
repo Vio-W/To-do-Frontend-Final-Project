@@ -12,9 +12,9 @@ export function Layout() {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <NavLink className="brand" to="/" aria-label="Today">
-          <span className="brand-mark">T</span>
-          <span>Taskly</span>
+        <NavLink className="brand" to="/" aria-label="Nudge home">
+          <span className="brand-mark">N</span>
+          <span>Nudge</span>
         </NavLink>
         <nav aria-label="Primary navigation">
           {links.map((link) => (

@@ -1,30 +1,23 @@
 import { Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
-import CategoryPage from "./pages/CategoryPage";
-import NotFoundPage from "./pages/NotFoundPage";
-
-function PlaceholderPage({ title }: { title: string }) {
-  return <h1>{title}</h1>;
-}
+import { CategoryDetailPage } from "./pages/CategoryDetailPage";
+import { CategoryPage } from "./pages/CategoryPage";
+import { CompletedPage } from "./pages/CompletedPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
+import { ProfilePage } from "./pages/ProfilePage";
+import { TodayPage } from "./pages/TodayPage";
+import { UpcomingPage } from "./pages/UpcomingPage";
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<PlaceholderPage title="Today" />} />
-        <Route
-          path="upcoming"
-          element={<PlaceholderPage title="Upcoming" />}
-        />
-        <Route
-          path="completed"
-          element={<PlaceholderPage title="Completed" />}
-        />
+        <Route index element={<TodayPage />} />
+        <Route path="upcoming" element={<UpcomingPage />} />
+        <Route path="completed" element={<CompletedPage />} />
         <Route path="categories" element={<CategoryPage />} />
-        <Route
-          path="profile"
-          element={<PlaceholderPage title="Profile" />}
-        />
+        <Route path="categories/:id" element={<CategoryDetailPage />} />
+        <Route path="profile" element={<ProfilePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

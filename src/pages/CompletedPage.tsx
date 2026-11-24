@@ -7,10 +7,18 @@ export function CompletedPage() {
   const today = toDateKey(new Date())
   const yesterday = toDateKey(addDays(new Date(), -1))
   const completed = tasks.filter((task) => task.completed)
+  const completedDateKey = (completedAt?: string) => {
+    if (!completedAt) return null
+    const date = new Date(completedAt)
+    return Number.isNaN(date.getTime()) ? null : toDateKey(date)
+  }
   const groups = [
-    { label: 'Today', tasks: completed.filter((task) => task.completedAt?.slice(0, 10) === today) },
-    { label: 'Yesterday', tasks: completed.filter((task) => task.completedAt?.slice(0, 10) === yesterday) },
-    { label: 'Earlier', tasks: completed.filter((task) => task.completedAt && task.completedAt.slice(0, 10) !== today && task.completedAt.slice(0, 10) !== yesterday) },
+    { label: 'Today', tasks: completed.filter((task) => completedDateKey(task.completedAt) === today) },
+    { label: 'Yesterday', tasks: completed.filter((task) => completedDateKey(task.completedAt) === yesterday) },
+    { label: 'Earlier', tasks: completed.filter((task) => {
+      const dateKey = completedDateKey(task.completedAt)
+      return dateKey !== today && dateKey !== yesterday
+    }) },
   ]
 
   return (
