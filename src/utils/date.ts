@@ -5,6 +5,12 @@ export function toDateKey(date: Date): string {
   return `${year}-${month}-${day}`;
 }
 
+export function addDays(date: Date, amount: number): Date {
+  const result = new Date(date);
+  result.setDate(result.getDate() + amount);
+  return result;
+}
+
 export function makeId(prefix = "item"): string {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
     return `${prefix}-${crypto.randomUUID()}`;

@@ -12,10 +12,14 @@ export function UpcomingPage() {
   const todayKey = toDateKey(today)
 
   const upcoming = useMemo(() => tasks.filter((task) => {
-    if (task.completed) return false
-    const due = new Date(`${task.dueDate}T12:00:00`)
-    if (tab === 'week') return task.dueDate > todayKey && task.dueDate <= toDateKey(addDays(today, 7))
-    return due.getFullYear() === today.getFullYear() && due.getMonth() === today.getMonth()
+    if (task.completed || !task.dueDate || task.dueDate <= todayKey) return false
+    if (tab === 'week') {
+      return task.dueDate <= toDateKey(addDays(today, 7))
+    }
+
+    return (
+      task.dueDate.slice(0, 7) === todayKey.slice(0, 7)
+    )
   }), [tasks, tab, todayKey, today])
 
   return (

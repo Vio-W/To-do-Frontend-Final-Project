@@ -1,30 +1,27 @@
 # Nudge
 
-Nudge is a mobile-first to-do app built with React, TypeScript, and Vite. Your
-day is organized around time views (Today, Upcoming, Completed) plus
-categories and a profile with settings. This repository currently contains the
-project setup and route placeholders; task management features are not
-implemented yet.
+Nudge is a mobile-first task manager built with React, TypeScript, and Vite.
+It includes Today, Upcoming, Completed, Categories, and Profile views, with
+tasks and preferences persisted in the browser.
 
-## Planned functionality
+## Features
 
-- Create, edit, delete, and complete tasks
-- Priority, due date, category, and description
-- Search, filtering (priority, due date, category), and sorting
-- Today view with daily progress
-- Upcoming view (next 7 days / this month)
-- Completed view grouped by day
-- Category manager with task counts
-- Profile with stats and settings
-- Light and dark themes
-- Browser persistence with `localStorage`
-- Responsive and accessible navigation (bottom tab bar on mobile, sidebar on
-  wide screens)
+- Add, edit, delete, and complete tasks
+- Set task priority, category, due date, and time
+- View today's progress and upcoming tasks
+- Browse completed tasks grouped by completion date
+- Create and search categories, with active task counts
+- View task and category stats
+- Toggle dark mode and notification preference
+- Responsive sidebar and mobile bottom navigation
 
 ## Tech stack
 
-React 19, TypeScript, Vite, React Router, lucide-react, Vitest, and Testing
-Library. Global state uses React Context with `useReducer`.
+React 19, TypeScript, Vite, React Router, Vitest, and Testing Library.
+Application state is managed by React Context and persisted with `localStorage`.
+The CSS in `src/styles/` is a small starter theme; Tailwind CSS is not installed
+or configured, so it can be added later without replacing an existing Tailwind
+setup.
 
 ## Getting started
 
@@ -40,63 +37,40 @@ npm run preview
 
 ## Routes
 
-| Route | Page | Description |
-|---|---|---|
-| `/` | Today | Tasks due today, progress bar, add task |
-| `/upcoming` | Upcoming | Tasks due later (Next 7 days / This month) |
-| `/completed` | Completed | Finished tasks grouped by day |
-| `/categories` | Category | Category list, search, create category |
-| `/categories/:id` | Category detail | Tasks in one category |
-| `/profile` | Profile | User info, stats, preferences (dark mode, etc.) |
-| `*` | Not found | 404 page |
+| Route | Page |
+|---|---|
+| `/` | Today |
+| `/upcoming` | Upcoming |
+| `/completed` | Completed |
+| `/categories` | Category list |
+| `/categories/:id` | Category detail |
+| `/profile` | Profile and preferences |
+| `*` | Not found |
 
-Adding and editing a task happens in a form that opens from any page (a modal
-or bottom sheet), not on its own route.
+Tasks can be added from Today, Upcoming, or a category. Select a task to edit or
+delete it.
 
 ## Project structure
 
 ```text
 src/
-  components/   Shared UI (TaskItem, TaskList, TaskForm, BottomNav, ProgressCard,
-                ConfirmDialog, EmptyState)
-  context/      TasksContext and SettingsContext
-  hooks/        useLocalStorage, useTasks, useSettings
-  pages/        Route-level pages (Today, Upcoming, Completed, Category,
-                CategoryDetail, Profile, NotFound)
-  styles/       Global styles and design tokens (CSS variables)
-  test/         Test setup and tests
-  types/        Shared TypeScript types (Task, Category, Settings)
-  utils/        Date, task filter/sort, and seed-data utilities
+  components/   Shared layout, task form, task item, and task list
+  context/      Task, category, and settings providers
+  hooks/        Context hooks and localStorage persistence
+  pages/        Route-level views
+  styles/       Starter design tokens and component styles
+  test/         Vitest setup and tests
+  types/        Shared task, category, and settings types
+  utils/        Date helpers, IDs, and seed data
 ```
 
 ## Data and persistence
 
-- Tasks, categories, and settings live in React Context and are saved to
-  `localStorage` under `todo.tasks`, `todo.categories`, and `todo.settings`.
-- Today, Upcoming, Completed, category counts, and Profile stats are derived
-  from the single task list, never stored separately.
-- Default categories: Work, Personal, Health, Home.
+Tasks, categories, and settings are stored under `todo.tasks`,
+`todo.categories`, and `todo.settings` in `localStorage`. View statistics and
+category task counts are derived from the stored task list.
 
 ## Deployment
 
-Vercel and Netlify can deploy the app with `npm run build` and `dist` as the
-output directory. `vercel.json` and `public/_redirects` provide SPA route
-fallbacks. The app has not been deployed yet. Plan: deploy a first version
-early, once the Today page works, then redeploy as features land.
-
-## Team
-
-| Member | Responsibility |
-|---|---|
-| Member A | Setup and deployment, routing, layout shell and bottom nav, types, `TasksContext` and `SettingsContext`, `useLocalStorage`, seed data, filter and sort utilities, reducer tests |
-| Member B | Today page, `TaskItem` and `TaskList`, add/edit task form, delete with confirm dialog, Completed page, empty states |
-| Member C | Upcoming page, Category and Category detail pages, Profile page, dark mode and theme tokens, global styling, responsive and accessibility polish |
-
-### Suggested workflow
-
-1. Member A merges the foundation first (types, contexts, routing, layout) so
-   B and C can build on it.
-2. Each member works on their own branch (`feature/...`), pulls `main` often,
-   and opens a Pull Request for review.
-3. Shared files (`App.tsx`, contexts, types) are changed by Member A, or
-   discussed with the team first, to avoid merge conflicts.
+Build with `npm run build`; the production output is in `dist`. `vercel.json`
+and `public/_redirects` provide SPA route fallbacks for common hosts.

@@ -5,23 +5,29 @@ import type { Task, TaskPriority } from "../types/task";
 import { toDateKey } from "../utils/date";
 
 interface TaskFormProps {
-  task?: Task
-  defaultDate?: string
-  onClose: () => void
+  task?: Task;
+  defaultDate?: string;
+  defaultCategoryId?: string;
+  onClose: () => void;
 }
 
-export function TaskForm({ task, defaultDate, onClose }: TaskFormProps) {
+export function TaskForm({
+  task,
+  defaultDate,
+  defaultCategoryId,
+  onClose,
+}: TaskFormProps) {
   const { categories } = useCategories();
   const { addTask, updateTask, deleteTask } = useTasks();
   const [title, setTitle] = useState(task?.title ?? "");
   const [categoryId, setCategoryId] = useState(
-    task?.categoryId ?? categories[0]?.id ?? "",
+    task?.categoryId ?? defaultCategoryId ?? categories[0]?.id ?? "",
   );
   const [priority, setPriority] = useState<TaskPriority>(
     task?.priority ?? "medium",
   );
   const [dueDate, setDueDate] = useState(
-    task?.dueDate ?? defaultDate ?? toDateKey(new Date()),
+    task ? task.dueDate ?? "" : defaultDate ?? toDateKey(new Date()),
   );
   const [dueTime, setDueTime] = useState(task?.dueTime ?? "");
 
