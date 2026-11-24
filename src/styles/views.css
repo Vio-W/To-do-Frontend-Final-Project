@@ -3,6 +3,87 @@
   gap: 1.5rem;
 }
 
+.auth-page {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 1rem;
+  background: var(--color-background);
+}
+
+.auth-card {
+  display: grid;
+  gap: 0.8rem;
+  width: min(100%, 27rem);
+  padding: clamp(1.25rem, 5vw, 2rem);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.auth-brand {
+  width: fit-content;
+  margin-bottom: 0.4rem;
+  color: var(--color-accent);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-card h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.auth-description,
+.auth-switch,
+.auth-demo-note {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.auth-form {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.auth-form label {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.auth-form input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  color: var(--color-text);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+}
+
+.auth-form .button {
+  width: 100%;
+  margin-top: 0.55rem;
+}
+
+.auth-error {
+  margin: 0.35rem 0 0;
+  color: var(--color-danger);
+  font-size: 0.9rem;
+}
+
+.auth-switch a {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.auth-demo-note {
+  font-size: 0.78rem;
+}
+
 .page h1,
 .page h2,
 .page h3,
