@@ -1,57 +1,43 @@
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
 import { NavLink, Outlet } from "react-router-dom";
 
-const navigation = [
-  { to: "/", label: "Dashboard", end: true },
-  { to: "/tasks", label: "Tasks", end: false },
-  { to: "/calendar", label: "Calendar", end: false },
-    { to: "/categories", label: "Categories", end: false },
-    { to: "/settings", label: "Settings", end: false },
+const links = [
+  { to: "/", label: "Today", icon: "⌂" },
+  { to: "/upcoming", label: "Upcoming", icon: "◷" },
+  { to: "/completed", label: "Completed", icon: "✓" },
+  { to: "/categories", label: "Category", icon: "⊞" },
+  { to: "/profile", label: "Profile", icon: "○" },
 ];
 
-export default function Layout(){
-    const [menuOpen, setMenuOpen] = useState(false);
-    const closeMenu = () => setMenuOpen(false);
-    return(
-        <div className="app-shell">
-            <a className="skip-link" href="#main-content">
-                Skip to main content
-            </a>
-            <header
-        className="app-header"
-        onKeyDown={(event) => {
-          if (event.key === "Escape") closeMenu();
-        }}
-      >
-        <NavLink className="app-brand" to="/" onClick={closeMenu}>
-          Nudge
+export function Layout() {
+  return (
+    <div className="app-shell">
+      <aside className="sidebar">
+        <NavLink className="brand" to="/" aria-label="Today">
+          <span className="brand-mark">T</span>
+          <span>Taskly</span>
         </NavLink>
-        <button
-          type="button"
-          className="menu-toggle"
-          aria-expanded={menuOpen}
-          aria-controls="main-nav"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-        </button>
-        <nav
-          id="main-nav"
-          className={menuOpen ? "main-nav is-open" : "main-nav"}
-          aria-label="Main navigation"
-        >
-          {navigation.map(({ to, label, end }) => (
-            <NavLink key={to} to={to} end={end} onClick={closeMenu}>
-              {label}
+        <nav aria-label="Primary navigation">
+          {links.map((link) => (
+            <NavLink key={link.to} to={link.to} end={link.to === "/"}>
+              <span>{link.icon}</span>
+              {link.label}
             </NavLink>
           ))}
         </nav>
-      </header>
-      <main className="app-main" id="main-content">
+      </aside>
+      <main className="content" id="main-content">
         <Outlet />
       </main>
+      <nav className="bottom-nav" aria-label="Primary navigation">
+        {links.map((link) => (
+          <NavLink key={link.to} to={link.to} end={link.to === "/"}>
+            <span>{link.icon}</span>
+            {link.label}
+          </NavLink>
+        ))}
+      </nav>
     </div>
   );
 }
+
+export default Layout;
