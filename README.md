@@ -18,10 +18,11 @@ browser's `localStorage`; there is no backend.
 
 ## Tech stack
 
-React 19, JavaScript, Vite, React Router, Vitest, and Testing Library.
+React 19, JavaScript, Vite, Tailwind CSS, React Router, Vitest, and Testing Library.
 Application state is managed by React Context and persisted with `localStorage`.
-The CSS in `src/styles/` provides the app's styling; Tailwind CSS is not
-installed or configured.
+Tailwind CSS is integrated with Vite. Existing component styles use Tailwind
+utilities through `@apply` in `src/styles/app.css`, and utility classes can be
+used directly in JSX.
 
 Authentication is a frontend demo only. Account data, including passwords, is
 stored in `localStorage`, so it is not suitable for real accounts or sensitive
@@ -67,7 +68,7 @@ src/
   context/      Auth, task, category, and settings providers
   hooks/        Context hooks and localStorage persistence
   pages/        Route-level views, including login and signup
-  styles/       Design tokens and component styles
+  styles/       Tailwind CSS entry point, design tokens, and component styles
   test/         Vitest setup
   utils/        Date helpers, IDs, and seed data
 ```
