@@ -1,65 +1,176 @@
 import { jsx as _jsx } from "react/jsx-runtime";
 import { createContext, useCallback, useMemo } from "react";
-import { useLocalStorage } from "../hooks/useLocalStorage";
+import { useLocalStorageReducer } from "../hooks/useLocalStorage";
 import { createId } from "../utils/id";
 import { seedTasks } from "../utils/seedData";
-export const TasksContext = createContext(null);
-export function TasksProvider({ children }) {
-    const [tasks, setTasks] = useLocalStorage("todo.tasks", seedTasks);
-    const getTask = useCallback((id) => tasks.find((task) => task.id === id), [tasks]);
-    const addTask = useCallback((input) => {
-        const title = input.title.trim();
-        if (!title) {
-            throw new Error("Task title cannot be empty");
+
+export const TASK_ACTIONS = Object.freeze({
+  ADD_TASK: "ADD_TASK",
+  EDIT_TASK: "EDIT_TASK",
+  DELETE_TASK: "DELETE_TASK",
+  TOGGLE_TASK: "TOGGLE_TASK",
+  CLEAR_CATEGORY: "CLEAR_CATEGORY",
+});
+
+export function tasksReducer(state, action) {
+  switch (action.type) {
+    case TASK_ACTIONS.ADD_TASK:
+      return [
+        {
+          ...action.task,
+          description:
+            typeof action.task.description === "string"
+              ? action.task.description.slice(0, 200)
+              : "",
+        },
+        ...state,
+      ];
+
+    case TASK_ACTIONS.EDIT_TASK:
+      return state.map((task) => {
+        if (task.id !== action.id) {
+          return task;
         }
-        const task = {
-            ...input,
-            title,
-            id: createId(),
-            completed: false,
-            createdAt: new Date().toISOString(),
-        };
-        setTasks((prev) => [task, ...prev]);
-        return task;
-    }, [setTasks]);
-    const updateTask = useCallback((id, changes) => {
-        setTasks((prev) => prev.map((task) => (task.id === id ? { ...task, ...changes } : task)));
-    }, [setTasks]);
-    const deleteTask = useCallback((id) => {
-        setTasks((prev) => prev.filter((task) => task.id !== id));
-    }, [setTasks]);
-    const toggleTask = useCallback((id) => {
-        setTasks((prev) => prev.map((task) => task.id === id
-            ? {
+
+        const changes = { ...action.changes };
+        if (Object.prototype.hasOwnProperty.call(changes, "description")) {
+          changes.description =
+            typeof changes.description === "string"
+              ? changes.description.slice(0, 200)
+              : "";
+        }
+        if (Object.prototype.hasOwnProperty.call(changes, "categoryId")) {
+          changes.categoryId = changes.categoryId ?? "";
+        }
+        if (Object.prototype.hasOwnProperty.call(changes, "dueDate")) {
+          changes.dueDate = changes.dueDate ?? "";
+        }
+
+        return { ...task, ...changes };
+      });
+
+    case TASK_ACTIONS.DELETE_TASK:
+      return state.filter((task) => task.id !== action.id);
+
+    case TASK_ACTIONS.TOGGLE_TASK:
+      return state.map((task) =>
+        task.id === action.id
+          ? task.completed
+            ? { ...task, completed: false, completedAt: undefined }
+            : {
                 ...task,
-                completed: !task.completed,
-                completedAt: task.completed
-                    ? undefined
-                    : new Date().toISOString(),
-            }
-            : task));
-    }, [setTasks]);
-    const clearCategory = useCallback((categoryId) => {
-        setTasks((prev) => prev.map((task) => task.categoryId === categoryId
-            ? { ...task, categoryId: null }
-            : task));
-    }, [setTasks]);
-    const value = useMemo(() => ({
-        tasks,
-        getTask,
-        addTask,
-        updateTask,
-        deleteTask,
-        toggleTask,
-        clearCategory,
-    }), [
-        tasks,
-        getTask,
-        addTask,
-        updateTask,
-        deleteTask,
-        toggleTask,
-        clearCategory,
-    ]);
-    return (_jsx(TasksContext.Provider, { value: value, children: children }));
+                completed: true,
+                completedAt: action.completedAt,
+              }
+          : task,
+      );
+
+    case TASK_ACTIONS.CLEAR_CATEGORY:
+      return state.map((task) =>
+        task.categoryId === action.categoryId
+          ? { ...task, categoryId: "" }
+          : task,
+      );
+
+    default:
+      return state;
+  }
+}
+
+export const TasksContext = createContext(null);
+
+export function TasksProvider({ children }) {
+  const [tasks, dispatch] = useLocalStorageReducer(
+    "todo.tasks",
+    seedTasks,
+    tasksReducer,
+  );
+
+  const getTask = useCallback(
+    (id) => tasks.find((task) => task.id === id),
+    [tasks],
+  );
+
+  const addTask = useCallback(
+    (input) => {
+      const title = input.title.trim();
+      if (!title) {
+        throw new Error("Task title cannot be empty");
+      }
+
+      const task = {
+        ...input,
+        title,
+        description:
+          typeof input.description === "string"
+            ? input.description.slice(0, 200)
+            : "",
+        categoryId: input.categoryId ?? "",
+        dueDate: input.dueDate ?? "",
+        priority: input.priority ?? "medium",
+        id: createId(),
+        completed: false,
+        createdAt: new Date().toISOString(),
+      };
+
+      dispatch({ type: TASK_ACTIONS.ADD_TASK, task });
+      return task;
+    },
+    [dispatch],
+  );
+
+  const updateTask = useCallback(
+    (id, changes) => {
+      dispatch({ type: TASK_ACTIONS.EDIT_TASK, id, changes });
+    },
+    [dispatch],
+  );
+
+  const deleteTask = useCallback(
+    (id) => {
+      dispatch({ type: TASK_ACTIONS.DELETE_TASK, id });
+    },
+    [dispatch],
+  );
+
+  const toggleTask = useCallback(
+    (id) => {
+      dispatch({
+        type: TASK_ACTIONS.TOGGLE_TASK,
+        id,
+        completedAt: new Date().toISOString(),
+      });
+    },
+    [dispatch],
+  );
+
+  const clearCategory = useCallback(
+    (categoryId) => {
+      dispatch({ type: TASK_ACTIONS.CLEAR_CATEGORY, categoryId });
+    },
+    [dispatch],
+  );
+
+  const value = useMemo(
+    () => ({
+      tasks,
+      getTask,
+      addTask,
+      updateTask,
+      deleteTask,
+      toggleTask,
+      clearCategory,
+    }),
+    [
+      tasks,
+      getTask,
+      addTask,
+      updateTask,
+      deleteTask,
+      toggleTask,
+      clearCategory,
+    ],
+  );
+
+  return _jsx(TasksContext.Provider, { value, children });
 }
