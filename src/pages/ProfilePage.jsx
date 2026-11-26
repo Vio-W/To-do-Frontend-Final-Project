@@ -4,6 +4,7 @@ import {
   CircleHelp,
   LogOut,
   Moon,
+  Pencil,
   SlidersHorizontal,
 } from "lucide-react";
 import { useState } from "react";
@@ -12,6 +13,14 @@ import { useAuth } from "../hooks/useAuth";
 import { useCategories } from "../hooks/useCategories";
 import { useSettings } from "../hooks/useSettings";
 import { useTasks } from "../hooks/useTasks";
+
+function Switch({ on }) {
+  return (
+    <span aria-hidden="true" className={`prf-switch${on ? " is-on" : ""}`}>
+      <span />
+    </span>
+  );
+}
 
 export function ProfilePage() {
   const { user, signOut, updateProfile } = useAuth();
@@ -52,168 +61,184 @@ export function ProfilePage() {
   }
 
   return (
-    <div className="page profile-page">
-      <header className="page-header">
-        <div>
-          <p className="eyebrow">Preferences, progress, and more.</p>
-          <h1>Profile</h1>
-        </div>
+    <div className="prf">
+      <header className="prf-header">
+        <h1 className="prf-title">Profile</h1>
+        <p className="prf-subtitle">Your preferences and progress</p>
       </header>
 
-      <section aria-label="Account profile" className="profile-identity">
-        <div
-          aria-label={`${user?.name || "User"} avatar`}
-          className="profile-avatar"
-          role="img"
-        >
-          {initial}
-        </div>
-        <div className="profile-identity-details">
-          <strong>{user?.name || "Your profile"}</strong>
-          <p>{user?.email || ""}</p>
+      <div className="prf-side">
+        <section aria-label="Account profile" className="prf-card">
+          <div className="prf-identity">
+            <div
+              aria-label={`${user?.name || "User"} avatar`}
+              className="prf-avatar"
+              role="img"
+            >
+              {initial}
+            </div>
+            <div className="prf-identity-text">
+              <strong>{user?.name || "Your profile"}</strong>
+              <p>{user?.email || ""}</p>
+              <button
+                aria-expanded={editing}
+                className="prf-edit"
+                onClick={() => {
+                  setName(user?.name ?? "");
+                  setEmail(user?.email ?? "");
+                  setEditError("");
+                  setEditing((isEditing) => !isEditing);
+                }}
+                type="button"
+              >
+                <Pencil aria-hidden="true" size={14} />
+                Edit profile
+              </button>
+            </div>
+          </div>
+
+          {editing && (
+            <form className="prf-form" onSubmit={handleProfileSave}>
+              <label>
+                Name
+                <input
+                  autoComplete="name"
+                  onChange={(event) => setName(event.target.value)}
+                  required
+                  value={name}
+                />
+              </label>
+              <label>
+                Email
+                <input
+                  autoComplete="email"
+                  onChange={(event) => setEmail(event.target.value)}
+                  required
+                  type="email"
+                  value={email}
+                />
+              </label>
+              {editError && (
+                <p aria-live="polite" className="prf-error" role="alert">
+                  {editError}
+                </p>
+              )}
+              <div className="prf-form-actions">
+                <button
+                  className="prf-btn"
+                  onClick={() => setEditing(false)}
+                  type="button"
+                >
+                  Cancel
+                </button>
+                <button className="prf-btn prf-btn-primary" type="submit">
+                  Save changes
+                </button>
+              </div>
+            </form>
+          )}
+        </section>
+
+        <section aria-label="Your activity" className="prf-card prf-stats">
+          <div>
+            <strong>{doneThisMonth}</strong>
+            <span>Done this month</span>
+          </div>
+          <div>
+            <strong>{activeTasks}</strong>
+            <span>Active tasks</span>
+          </div>
+          <div>
+            <strong>{categories.length}</strong>
+            <span>Categories</span>
+          </div>
+        </section>
+      </div>
+
+      <div className="prf-main">
+        <section aria-label="Preferences" className="prf-card prf-list">
           <button
-            className="profile-edit-trigger"
-            onClick={() => {
-              setName(user?.name ?? "");
-              setEmail(user?.email ?? "");
-              setEditError("");
-              setEditing((isEditing) => !isEditing);
-            }}
+            aria-checked={settings.darkMode}
+            className="prf-row"
+            onClick={toggleDarkMode}
+            role="switch"
             type="button"
           >
-            Edit profile <ChevronRight aria-hidden="true" size={15} />
+            <span className="prf-icon">
+              <Moon aria-hidden="true" size={18} />
+            </span>
+            <span className="prf-copy">
+              <strong>Dark mode</strong>
+              <small>{settings.darkMode ? "On" : "Off"}</small>
+            </span>
+            <Switch on={settings.darkMode} />
           </button>
-        </div>
-      </section>
 
-      {editing && (
-        <form className="profile-edit-form" onSubmit={handleProfileSave}>
-          <label>
-            Name
-            <input
-              autoComplete="name"
-              onChange={(event) => setName(event.target.value)}
-              required
-              value={name}
-            />
-          </label>
-          <label>
-            Email
-            <input
-              autoComplete="email"
-              onChange={(event) => setEmail(event.target.value)}
-              required
-              type="email"
-              value={email}
-            />
-          </label>
-          {editError && (
-            <p aria-live="polite" className="profile-edit-error" role="alert">
-              {editError}
-            </p>
-          )}
-          <div className="profile-edit-actions">
-            <button
-              className="profile-secondary-button"
-              onClick={() => setEditing(false)}
-              type="button"
-            >
-              Cancel
-            </button>
-            <button className="profile-save-button" type="submit">
-              Save changes
-            </button>
-          </div>
-        </form>
-      )}
-
-      <section aria-label="Your activity" className="stats-grid profile-stats">
-        <article>
-          <strong>{doneThisMonth}</strong>
-          <span>Done this month</span>
-        </article>
-        <article>
-          <strong>{activeTasks}</strong>
-          <span>Active tasks</span>
-        </article>
-        <article>
-          <strong>{categories.length}</strong>
-          <span>Categories</span>
-        </article>
-      </section>
-
-      <section aria-label="Preferences" className="profile-preferences">
-        <button
-          aria-checked={settings.darkMode}
-          className="profile-setting-row"
-          onClick={toggleDarkMode}
-          role="switch"
-          type="button"
-        >
-          <Moon aria-hidden="true" size={19} />
-          <span className="profile-setting-copy">
-            <strong>Dark mode</strong>
-            <small>{settings.darkMode ? "Dark mode is on" : "Light mode is on"}</small>
-          </span>
-          <span
-            aria-hidden="true"
-            className={`profile-switch${settings.darkMode ? " is-on" : ""}`}
+          <button
+            aria-checked={settings.notifications}
+            className="prf-row"
+            onClick={toggleNotifications}
+            role="switch"
+            type="button"
           >
-            <span />
-          </span>
-        </button>
+            <span className="prf-icon">
+              <Bell aria-hidden="true" size={18} />
+            </span>
+            <span className="prf-copy">
+              <strong>Notifications</strong>
+              <small>{settings.notifications ? "On" : "Off"}</small>
+            </span>
+            <Switch on={settings.notifications} />
+          </button>
 
-        <button
-          aria-checked={settings.notifications}
-          className="profile-setting-row"
-          onClick={toggleNotifications}
-          role="switch"
-          type="button"
-        >
-          <Bell aria-hidden="true" size={19} />
-          <span className="profile-setting-copy">
-            <strong>Notifications</strong>
-          </span>
-          <span className="profile-setting-value">
-            {settings.notifications ? "On" : "Off"}
-            <ChevronRight aria-hidden="true" size={16} />
-          </span>
-        </button>
+          <button
+            className="prf-row"
+            onClick={() => setNotice("App settings are coming soon.")}
+            type="button"
+          >
+            <span className="prf-icon">
+              <SlidersHorizontal aria-hidden="true" size={18} />
+            </span>
+            <span className="prf-copy">
+              <strong>App settings</strong>
+            </span>
+            <ChevronRight
+              aria-hidden="true"
+              className="prf-chevron"
+              size={17}
+            />
+          </button>
 
-        <button
-          className="profile-setting-row"
-          onClick={() => setNotice("App settings are coming soon.")}
-          type="button"
-        >
-          <SlidersHorizontal aria-hidden="true" size={19} />
-          <span className="profile-setting-copy">
-            <strong>App settings</strong>
-          </span>
-          <ChevronRight aria-hidden="true" className="profile-row-chevron" size={16} />
-        </button>
+          <button
+            className="prf-row"
+            onClick={() => setNotice("Help & support is coming soon.")}
+            type="button"
+          >
+            <span className="prf-icon">
+              <CircleHelp aria-hidden="true" size={18} />
+            </span>
+            <span className="prf-copy">
+              <strong>Help &amp; support</strong>
+            </span>
+            <ChevronRight
+              aria-hidden="true"
+              className="prf-chevron"
+              size={17}
+            />
+          </button>
+        </section>
 
-        <button
-          className="profile-setting-row"
-          onClick={() => setNotice("Help & support is coming soon.")}
-          type="button"
-        >
-          <CircleHelp aria-hidden="true" size={19} />
-          <span className="profile-setting-copy">
-            <strong>Help &amp; support</strong>
-          </span>
-          <ChevronRight aria-hidden="true" className="profile-row-chevron" size={16} />
-        </button>
-      </section>
-      {notice && (
-        <p aria-live="polite" className="profile-notice" role="status">
-          {notice}
-        </p>
-      )}
+        {notice && (
+          <p aria-live="polite" className="prf-notice" role="status">
+            {notice}
+          </p>
+        )}
 
-      <button className="profile-signout" onClick={handleSignOut} type="button">
-        <LogOut aria-hidden="true" size={17} />
-        Sign out
-      </button>
+        <button className="prf-signout" onClick={handleSignOut} type="button">
+          <LogOut aria-hidden="true" size={17} />
+          Sign out
+        </button>
+      </div>
     </div>
   );
 }

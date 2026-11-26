@@ -21,8 +21,8 @@ export function TodayPage() {
     <div className="page today-page">
       <header className="page-header">
         <div>
-          <p className="eyebrow">Today</p>
-          <h1>My tasks</h1>
+          <p className="subtitle">Today</p>
+          <h1 className="title">My tasks</h1>
         </div>
       </header>
 

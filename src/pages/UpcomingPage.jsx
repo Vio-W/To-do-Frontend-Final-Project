@@ -106,8 +106,8 @@ export function UpcomingPage() {
   return (
     <div className="upc">
       <header className="upc-header">
-        <h1 className="upc-title">Upcoming</h1>
-        <p className="upc-subtitle">Plan a little ahead</p>
+        <h1 className="title">Upcoming</h1>
+        <p className="subtitle">Plan a little ahead</p>
       </header>
 
       <section aria-label="Choose a date" className="upc-card">
