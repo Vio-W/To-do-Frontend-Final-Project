@@ -12,6 +12,7 @@
   background: var(--color-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  --safe-top: env(safe-area-inset-top, 0px);
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
@@ -806,14 +807,6 @@
     @apply border-[var(--primary)] bg-[var(--primary)] text-[var(--color-primary-contrast)];
   }
 
-  .upcoming-page {
-    @apply gap-4;
-  }
-
-  .upcoming-calendar {
-    @apply grid gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3;
-  }
-
   .calendar-toolbar {
     @apply grid grid-cols-[2rem_minmax(0,1.3fr)_minmax(0,0.9fr)_2rem] items-center gap-1;
   }
@@ -870,36 +863,7 @@
   .calendar-marker {
     @apply absolute bottom-1 h-1 w-1 rounded-full bg-current;
   }
-
-  .upcoming-range {
-    @apply grid grid-cols-2 rounded-full bg-[var(--ink)] p-1;
-  }
-
-  .upcoming-range button {
-    @apply min-h-9 cursor-pointer rounded-full border-0 bg-transparent px-3 text-sm text-[var(--background)];
-  }
-
-  .upcoming-range button.active {
-    @apply bg-[var(--background)] text-[var(--ink)];
-  }
-
-  .upcoming-groups {
-    @apply grid gap-4;
-  }
-
-  .upcoming-day-heading {
-    @apply mb-2 flex items-center justify-between gap-3;
-  }
-
-  .upcoming-day-heading h2 {
-    @apply m-0 text-base;
-  }
-
-  .upcoming-day-heading time {
-    @apply text-xs text-[var(--muted)];
-  }
 }
-
 @media (min-width: 640px) {
   .layout-avatar {
     right: 1.5rem;
@@ -1066,60 +1030,26 @@
     min-width: 12rem;
   }
 
-  .upcoming-page {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-content: start;
-    gap: var(--desktop-page-gap);
-  }
-
-  .upcoming-page > .page-header {
-    grid-column: 1 / -1;
-  }
-
-  .upcoming-page > .upcoming-calendar {
-    grid-column: 1;
-    grid-row: 2 / span 2;
-    align-self: start;
-    padding: 1rem;
-  }
-
   .calendar-toolbar select {
-    min-height: 2.25rem;
-    font-size: 0.85rem;
+    min-height: 2.5rem;
+    font-size: 0.9rem;
   }
 
   .calendar-weekdays span {
-    height: 1.5rem;
+    height: 2rem;
   }
 
   .calendar-days {
-    gap: 0;
+    gap: 0.35rem;
   }
 
   .calendar-blank,
   .calendar-day {
-    max-width: 2.5rem;
+    max-width: 3.5rem;
   }
 
   .calendar-day {
-    font-size: 0.9rem;
-  }
-
-  .upcoming-page > .upcoming-range {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: start;
-  }
-
-  .upcoming-page > .upcoming-groups,
-  .upcoming-page > .empty-state {
-    grid-column: 2;
-    grid-row: 3;
-    align-self: start;
-  }
-
-  .upcoming-groups .task-list {
-    grid-template-columns: minmax(0, 1fr);
+    font-size: 0.95rem;
   }
 
   .completed-group .task-list {
@@ -1284,4 +1214,462 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+.upc {
+  --upc-line: color-mix(in srgb, var(--ink) 10%, var(--background));
+  --upc-line-strong: color-mix(in srgb, var(--ink) 22%, var(--background));
+  --upc-soft: color-mix(in srgb, var(--ink) 5%, var(--background));
+  --upc-muted: color-mix(in srgb, var(--ink) 58%, var(--background));
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.upc :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+
+.upc-header {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  padding-right: 3.5rem; /* room for the floating avatar on small screens */
+}
+
+.upc-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.upc-subtitle {
+  margin: 0;
+  color: var(--upc-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Calendar card ---------- */
+
+.upc-card {
+  container-type: inline-size;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--upc-line);
+  border-radius: 1.25rem;
+  background: var(--background);
+}
+
+.upc-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.upc-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.upc-pill {
+  flex-shrink: 0;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--upc-soft);
+  color: var(--upc-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+/* The shadcn <Calendar>. Cell size scales with the card, so
+   seven columns always fit and nothing gets clipped. */
+.upc-picker {
+  --cell-size: clamp(2.1rem, calc((100cqw - 0.5rem) / 7), 3rem);
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto;
+  padding: 0;
+  background: transparent;
+}
+
+.upc-picker .rdp-months,
+.upc-picker .rdp-month {
+  width: 100%;
+  max-width: none;
+}
+
+.upc-picker .rdp-weekday {
+  color: var(--upc-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.upc-picker .rdp-day,
+.upc-picker .rdp-today {
+  background: transparent;
+}
+
+.upc-picker .rdp-day_button {
+  position: relative;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 120ms ease;
+}
+
+.upc-picker .rdp-day_button:hover {
+  background: var(--upc-soft);
+}
+
+.upc-picker .rdp-outside .rdp-day_button {
+  color: var(--upc-muted);
+  opacity: 0.5;
+}
+
+/* Today: quiet outline */
+.upc-picker .rdp-today:not(.rdp-selected) .rdp-day_button {
+  box-shadow: inset 0 0 0 1.5px var(--upc-line-strong);
+  background: transparent;
+}
+
+/* Selected: solid ink. (The old CSS used --color-foreground, which
+   isn't defined, so the background vanished and the number turned
+   white-on-white.) */
+.upc-picker .rdp-selected .rdp-day_button,
+.upc-picker .rdp-day_button[data-selected-single="true"] {
+  background: var(--ink);
+  color: var(--background);
+  box-shadow: none;
+  opacity: 1;
+}
+
+/* Days that have tasks get a small dot */
+.upc-picker .has-tasks .rdp-day_button::after {
+  content: "";
+  position: absolute;
+  bottom: 0.3rem;
+  left: 50%;
+  width: 0.25rem;
+  height: 0.25rem;
+  margin-left: -0.125rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- Controls ---------- */
+
+.upc-content {
+  min-width: 0;
+}
+
+.upc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.upc-segment {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0.25rem;
+  border: 1px solid var(--upc-line);
+  border-radius: 999px;
+  background: var(--upc-soft);
+}
+
+.upc-segment button {
+  min-height: 2.5rem;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--upc-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.upc-segment button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--background);
+}
+
+.upc-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--upc-muted);
+  font-size: 0.875rem;
+}
+
+.upc-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0 0.5rem 0 0.8rem;
+  border: 1px solid var(--upc-line-strong);
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.upc-filter:hover {
+  background: var(--upc-soft);
+}
+
+.upc-filter-x {
+  display: grid;
+  width: 1.4rem;
+  height: 1.4rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--upc-soft);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+/* ---------- Task groups ---------- */
+
+.upc-groups {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.upc-day-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.upc-day-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.upc-day-head time {
+  color: var(--upc-muted);
+  font-size: 0.85rem;
+}
+
+/* One column inside this panel (the global desktop rule makes
+   .task-list two columns, which is too tight next to the calendar). */
+.upc-groups .task-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+.upc-groups .task-row {
+  border-color: var(--upc-line);
+  background: var(--background);
+  box-shadow: none;
+}
+
+/* ---------- Empty state ---------- */
+
+.upc-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--upc-line-strong);
+  border-radius: 1.25rem;
+  text-align: center;
+}
+
+.upc-empty-icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--upc-soft);
+}
+
+.upc-empty h3 {
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.upc-empty p {
+  margin: 0;
+  color: var(--upc-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 639px) {
+  .upc {
+    gap: 1.25rem;
+  }
+
+  .upc-card {
+    padding: 1rem;
+    border-radius: 1.1rem;
+  }
+
+  .upc-segment {
+    width: 100%;
+  }
+
+  .upc-segment button {
+    padding: 0 0.5rem;
+  }
+
+  .upc-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+/* ---------- Add task ---------- */
+
+.upc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--background);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 140ms ease;
+}
+
+.upc-btn:hover {
+  opacity: 0.88;
+}
+
+/* Phone / tablet: full-width button under everything */
+.upc-add {
+  display: none;
+}
+
+.upc-add-mobile {
+  width: 100%;
+}
+
+/* Desktop: card next to the calendar, above the task list */
+@media (min-width: 1024px) {
+  .upc-add {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--upc-line);
+    border-radius: 1.25rem;
+  }
+
+  .upc-add h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 650;
+  }
+
+  .upc-add p {
+    margin: 0.2rem 0 0;
+    color: var(--upc-muted);
+    font-size: 0.875rem;
+  }
+
+  .upc-add-mobile {
+    display: none;
+  }
+}
+
+/* ---------- Desktop: tasks left, calendar right ---------- */
+
+@media (min-width: 1024px) {
+  .upc {
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 23rem);
+    gap: 2rem 2.5rem;
+  }
+
+  .upc-header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding-right: 0;
+  }
+
+  .upc-content {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .upc-card {
+    grid-column: 2;
+    grid-row: 2;
+    position: sticky;
+    top: 2rem;
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upc * {
+    transition: none !important;
+  }
+}
+/* Keep content clear of the notch / Dynamic Island */
+@media (max-width: 1023px) {
+  .app-main {
+    padding-top: calc(var(--safe-top) + 1.5rem);
+    padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
+  }
+  .layout-avatar {
+    top: calc(var(--safe-top) + 2rem);
+  }
+}
+@media (max-width: 639px) {
+  .app-main {
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+  .layout-avatar {
+    right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (max-width: 639px) {
+  .upc {
+    padding-inline: 1rem;
+  }
 }
