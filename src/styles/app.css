@@ -46,7 +46,9 @@
 
   body {
     @apply m-0 min-h-dvh bg-[var(--color-background)] text-[var(--color-text)];
-    transition: color 160ms ease, background-color 160ms ease;
+    transition:
+      color 160ms ease,
+      background-color 160ms ease;
   }
 
   a {
@@ -99,7 +101,9 @@
   .sidebar nav a,
   .bottom-nav a {
     @apply flex min-h-11 items-center gap-3 rounded-xl px-[0.8rem] py-[0.65rem] text-[var(--color-muted)] no-underline;
-    transition: color 140ms ease, background-color 140ms ease;
+    transition:
+      color 140ms ease,
+      background-color 140ms ease;
   }
 
   .sidebar nav a:hover,
@@ -130,7 +134,9 @@
   .text-button,
   .icon-button {
     @apply inline-flex min-h-[2.6rem] cursor-pointer items-center justify-center gap-[0.45rem] rounded-[0.7rem] border border-[var(--color-border)] bg-[var(--color-surface-raised)] px-[0.9rem] py-[0.55rem] text-[var(--color-text)] no-underline;
-    transition: transform 120ms ease, background-color 120ms ease;
+    transition:
+      transform 120ms ease,
+      background-color 120ms ease;
   }
 
   .button:hover,
@@ -418,7 +424,9 @@
 
   .category-card {
     @apply flex min-w-0 items-center gap-[0.85rem] rounded-[0.9rem] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-card)] no-underline;
-    transition: transform 140ms ease, border-color 140ms ease;
+    transition:
+      transform 140ms ease,
+      border-color 140ms ease;
   }
 
   .category-card:hover {
@@ -926,7 +934,9 @@
     color: var(--color-muted);
     font-size: 0.95rem;
     text-decoration: none;
-    transition: color 140ms ease, background-color 140ms ease;
+    transition:
+      color 140ms ease,
+      background-color 140ms ease;
   }
 
   .desktop-sidebar-nav a:hover,
