@@ -5,7 +5,7 @@ export function TaskFormPage() {
   const editing = Boolean(id);
 
   return (
-    <main>
+    <main className="task-form-page">
       <Link to="/">Back</Link>
       <h1>{editing ? "Edit task" : "New task"}</h1>
       <p>The task form will be added in Step 5.</p>

@@ -9,6 +9,28 @@ export function addDays(date, amount) {
     result.setDate(result.getDate() + amount);
     return result;
 }
+export function getMinimumTime(dateKey, now = new Date()) {
+    if (dateKey !== toDateKey(now))
+        return "";
+    const minimum = new Date(now);
+    minimum.setSeconds(0, 0);
+    if (minimum.getTime() < now.getTime())
+        minimum.setMinutes(minimum.getMinutes() + 1);
+    return `${String(minimum.getHours()).padStart(2, "0")}:${String(minimum.getMinutes()).padStart(2, "0")}`;
+}
+export function isDateTimeInPast(dateKey, time, now = new Date()) {
+    if (!dateKey)
+        return false;
+    const todayKey = toDateKey(now);
+    if (dateKey < todayKey)
+        return true;
+    if (dateKey > todayKey || !time)
+        return false;
+    const [hour, minute] = time.split(":").map(Number);
+    const selected = new Date(now);
+    selected.setHours(hour, minute, 0, 0);
+    return selected.getTime() < now.getTime();
+}
 export function makeId(prefix = "item") {
     if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
         return `${prefix}-${crypto.randomUUID()}`;

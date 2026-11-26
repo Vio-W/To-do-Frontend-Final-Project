@@ -1,5 +1,5 @@
 import { jsx as _jsx } from "react/jsx-runtime";
-import { createContext, useCallback, useMemo } from "react";
+import { createContext, useCallback, useEffect, useMemo } from "react";
 import { useLocalStorageReducer } from "../hooks/useLocalStorage";
 import { createId } from "../utils/id";
 import { seedTasks } from "../utils/seedData";
@@ -79,12 +79,67 @@ export function tasksReducer(state, action) {
 
 export const TasksContext = createContext(null);
 
+const LEGACY_SEED_CLEANUP_KEY = "todo.tasks.seed-cleanup.v1";
+const legacySeedTaskFields = [
+  {
+    title: "Review project notes",
+    description: "Check the latest notes and list the next actions.",
+    categoryId: "work",
+    priority: "high",
+    dueTime: "09:30",
+  },
+  {
+    title: "Morning walk",
+    description: "",
+    categoryId: "health",
+    priority: "medium",
+    dueTime: "08:00",
+  },
+];
+
+function migrateLegacySeedTasks(tasks) {
+  if (!Array.isArray(tasks)) {
+    return [];
+  }
+
+  let shouldMigrate = true;
+  try {
+    shouldMigrate =
+      window.localStorage.getItem(LEGACY_SEED_CLEANUP_KEY) !== "done";
+  } catch {
+    shouldMigrate = true;
+  }
+
+  if (!shouldMigrate) {
+    return tasks;
+  }
+
+  return tasks.filter((task) => {
+    if (!task || typeof task !== "object") {
+      return true;
+    }
+
+    return !legacySeedTaskFields.some((seed) =>
+      Object.entries(seed).every(([field, value]) => task[field] === value),
+    );
+  });
+}
+
 export function TasksProvider({ children }) {
   const [tasks, dispatch] = useLocalStorageReducer(
     "todo.tasks",
     seedTasks,
     tasksReducer,
+    migrateLegacySeedTasks,
   );
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(LEGACY_SEED_CLEANUP_KEY, "done");
+    } catch {
+      // Storage may be blocked; tasks remain available in memory.
+    }
+  }, []);
 
   const getTask = useCallback(
     (id) => tasks.find((task) => task.id === id),

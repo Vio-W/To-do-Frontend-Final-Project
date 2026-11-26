@@ -27,12 +27,17 @@ export function useLocalStorage(key, initialValue) {
   return [value, setValue];
 }
 
-export function useLocalStorageReducer(key, initialValue, reducer) {
+export function useLocalStorageReducer(
+  key,
+  initialValue,
+  reducer,
+  normalizeStoredValue = (value) => value,
+) {
   const [value, dispatch] = useReducer(
     reducer,
-    { key, initialValue },
-    ({ key: storageKey, initialValue: fallbackValue }) =>
-      readStoredValue(storageKey, fallbackValue),
+    { key, initialValue, normalizeStoredValue },
+    ({ key: storageKey, initialValue: fallbackValue, normalizeStoredValue }) =>
+      normalizeStoredValue(readStoredValue(storageKey, fallbackValue)),
   );
 
   useEffect(() => {

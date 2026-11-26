@@ -1,6 +1,3 @@
-import { toDateKey } from "./date";
-import { createId } from "./id";
-
 /**
  * @typedef {"low" | "medium" | "high"} Priority
  *
@@ -74,33 +71,4 @@ export const defaultSettings = {
 };
 
 /** @type {Task[]} */
-export const seedTasks = (() => {
-  const now = new Date();
-  const today = toDateKey(now);
-
-  return [
-    {
-      id: createId(),
-      title: "Review project notes",
-      description: "Check the latest notes and list the next actions.",
-      categoryId: "work",
-      priority: "high",
-      dueDate: today,
-      dueTime: "09:30",
-      completed: false,
-      createdAt: now.toISOString(),
-    },
-    {
-      id: createId(),
-      title: "Morning walk",
-      description: "",
-      categoryId: "health",
-      priority: "medium",
-      dueDate: today,
-      dueTime: "08:00",
-      completed: true,
-      completedAt: now.toISOString(),
-      createdAt: now.toISOString(),
-    },
-  ];
-})();
+export const seedTasks = [];
