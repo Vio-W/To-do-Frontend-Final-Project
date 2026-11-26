@@ -568,6 +568,10 @@
   .add-category {
     @apply flex-wrap;
   }
+
+  .add-category > input {
+    @apply min-w-0 flex-1;
+  }
 }
 
 @media (max-width: 480px) {
@@ -594,6 +598,31 @@
 }
 
 @layer components {
+  .app-main {
+    @apply relative;
+  }
+
+  .layout-avatar {
+    @apply absolute right-4 top-7 z-10;
+  }
+
+  .page-header {
+    @apply min-h-[3.25rem] pr-[3.25rem];
+  }
+
+  .page-header > div {
+    @apply min-w-0;
+  }
+
+  .today-page {
+    @apply gap-5;
+  }
+
+  .today-add-button,
+  .detail-add-task {
+    @apply min-h-11 w-full rounded-full;
+  }
+
   .profile-page {
     @apply gap-5;
   }
@@ -741,11 +770,11 @@
   }
 
   .calendar-toolbar {
-    @apply grid grid-cols-[2.25rem_minmax(0,1fr)_minmax(0,1fr)_2.25rem] items-center gap-2;
+    @apply grid grid-cols-[2rem_minmax(0,1.3fr)_minmax(0,0.9fr)_2rem] items-center gap-1;
   }
 
   .calendar-toolbar select {
-    @apply min-h-10 min-w-0 rounded-lg border border-[var(--border)] bg-[var(--surface-raised)] px-2 text-[var(--ink)];
+    @apply min-h-10 min-w-0 rounded-lg border border-[var(--border)] bg-[var(--surface-raised)] px-[0.45rem] text-sm text-[var(--ink)];
   }
 
   .calendar-arrow {
@@ -823,5 +852,11 @@
 
   .upcoming-day-heading time {
     @apply text-xs text-[var(--muted)];
+  }
+}
+
+@media (min-width: 640px) {
+  .layout-avatar {
+    right: 1.5rem;
   }
 }

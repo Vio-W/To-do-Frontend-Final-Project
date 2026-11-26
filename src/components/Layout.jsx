@@ -24,34 +24,32 @@ export function Layout() {
   return (
     <div className="min-h-dvh text-ink">
       <main
-        className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-28 pt-5 sm:px-6"
+        className="app-main mx-auto min-h-dvh w-full max-w-2xl px-4 pb-28 pt-5 sm:px-6"
         id="main-content"
       >
-        {pathname !== "/profile" && (
-          <header className="mb-6 flex justify-end">
-            <div
-              aria-label={`${user?.name || "User"} avatar`}
-              className="profile-avatar-small"
-              role="img"
-            >
-              {initial}
-            </div>
-          </header>
-        )}
         <Outlet />
+        {pathname !== "/profile" && (
+          <div
+            aria-label={`${user?.name || "User"} avatar`}
+            className="profile-avatar-small layout-avatar"
+            role="img"
+          >
+            {initial}
+          </div>
+        )}
       </main>
 
       <nav
         aria-label="Primary navigation"
-        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 items-center justify-between rounded-full bg-primary px-1.5 py-1 text-primary-contrast"
+        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-50 grid w-[calc(100%-1rem)] max-w-[26rem] -translate-x-1/2 grid-cols-5 items-center gap-1 rounded-full bg-primary p-1.5 text-primary-contrast"
       >
         {links.map(({ to, label, icon: Icon }) => (
           <NavLink
             aria-label={label}
             className={({ isActive }) =>
               isActive
-                ? "flex h-11 items-center justify-center gap-1 rounded-full bg-primary-contrast px-2.5 text-xs font-medium text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-contrast"
-                : "flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-primary-contrast transition-colors hover:bg-primary-contrast hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-contrast"
+                ? "flex h-11 w-full min-w-0 items-center justify-center gap-1 rounded-full bg-primary-contrast px-1 text-[0.65rem] font-medium text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-contrast"
+                : "flex h-11 w-full min-w-0 items-center justify-center rounded-full text-primary-contrast transition-colors hover:bg-primary-contrast hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-contrast"
             }
             end={to === "/"}
             key={to}
