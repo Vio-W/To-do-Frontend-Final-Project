@@ -26,7 +26,10 @@ export function TodayPage() {
         </div>
       </header>
 
-      <section aria-label="Daily progress" className="progress-card">
+      <section
+        aria-label="Daily progress"
+        className="progress-card today-progress"
+      >
         <div>
           <p>Daily progress</p>
           <strong>
@@ -43,7 +46,7 @@ export function TodayPage() {
         <span>{progress}%</span>
       </section>
 
-      <section aria-labelledby="today-tasks-heading">
+      <section aria-labelledby="today-tasks-heading" className="today-tasks">
         <h2 id="today-tasks-heading">Today's tasks</h2>
         <TaskList tasks={todayTasks} />
       </section>

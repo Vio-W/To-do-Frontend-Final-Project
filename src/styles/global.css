@@ -18,6 +18,9 @@
   --profile-avatar: #e957c2;
   --danger: #dc2626;
   --danger-surface: #fee2e2;
+  --sidebar-width: 16rem;
+  --desktop-content-max: 75rem;
+  --desktop-page-gap: 1.25rem;
 }
 
 [data-theme="dark"] {
