@@ -5,7 +5,7 @@ import {
   House,
   UserRound,
 } from "lucide-react";
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
 const links = [
@@ -18,6 +18,7 @@ const links = [
 
 export function Layout() {
   const { user } = useAuth();
+  const { pathname } = useLocation();
   const initial = user?.name?.trim().charAt(0).toUpperCase() || "U";
 
   return (
@@ -26,15 +27,17 @@ export function Layout() {
         className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-28 pt-5 sm:px-6"
         id="main-content"
       >
-        <header className="mb-6 flex justify-end">
-          <div
-            aria-label={`${user?.name || "User"} avatar`}
-            className="grid size-9 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-contrast"
-            role="img"
-          >
-            {initial}
-          </div>
-        </header>
+        {pathname !== "/profile" && (
+          <header className="mb-6 flex justify-end">
+            <div
+              aria-label={`${user?.name || "User"} avatar`}
+              className="profile-avatar-small"
+              role="img"
+            >
+              {initial}
+            </div>
+          </header>
+        )}
         <Outlet />
       </main>
 

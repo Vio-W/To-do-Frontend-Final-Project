@@ -11,8 +11,11 @@
   --ink: #111111;
   --muted: #6b7280;
   --border: #e4e4e7;
-  --primary: #000000;
+  --primary: #191919;
   --primary-contrast: #ffffff;
+  --accent: var(--primary);
+  --accent-soft: color-mix(in srgb, var(--primary) 8%, var(--background));
+  --profile-avatar: #e957c2;
   --danger: #dc2626;
   --danger-surface: #fee2e2;
 }
@@ -26,6 +29,8 @@
   --border: #2e2e33;
   --primary: #ffffff;
   --primary-contrast: #000000;
+  --accent: var(--primary);
+  --accent-soft: color-mix(in srgb, var(--primary) 8%, var(--background));
   --danger: #f87171;
   --danger-surface: #3b1111;
 }
@@ -40,6 +45,9 @@
   --color-border: var(--border);
   --color-primary: var(--primary);
   --color-primary-contrast: var(--primary-contrast);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-profile-avatar: var(--profile-avatar);
   --color-danger: var(--danger);
   --color-danger-surface: var(--danger-surface);
 }

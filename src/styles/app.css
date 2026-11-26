@@ -7,31 +7,31 @@
   background: var(--color-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --color-background: #f5f6fa;
-  --color-surface: #ffffff;
-  --color-surface-raised: #ffffff;
-  --color-text: #20232b;
-  --color-muted: #666d7a;
-  --color-border: #dfe3eb;
-  --color-accent: #5558d9;
-  --color-accent-contrast: #ffffff;
-  --color-danger: #b42332;
-  --color-danger-surface: #fff0f1;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-text: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--primary-contrast);
+  --color-danger: var(--danger);
+  --color-danger-surface: var(--danger-surface);
   --shadow-card: 0 8px 24px rgb(32 35 43 / 6%);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-background: #151821;
-  --color-surface: #1d222d;
-  --color-surface-raised: #252b38;
-  --color-text: #edf0f6;
-  --color-muted: #a4adbd;
-  --color-border: #394151;
-  --color-accent: #9b9dff;
-  --color-accent-contrast: #17182b;
-  --color-danger: #ff9aa4;
-  --color-danger-surface: #3a252c;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-text: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--primary-contrast);
+  --color-danger: var(--danger);
+  --color-danger-surface: var(--danger-surface);
   --shadow-card: 0 8px 24px rgb(0 0 0 / 18%);
 }
 
@@ -594,6 +594,144 @@
 }
 
 @layer components {
+  .profile-page {
+    @apply gap-5;
+  }
+
+  .profile-page .eyebrow {
+    @apply font-medium normal-case tracking-normal text-[var(--color-muted)];
+  }
+
+  .profile-identity {
+    @apply flex items-center gap-4;
+  }
+
+  .profile-avatar {
+    @apply grid size-16 shrink-0 place-items-center rounded-full bg-[var(--color-profile-avatar)] text-3xl font-semibold text-[#191919];
+  }
+
+  .profile-avatar-small {
+    @apply grid size-9 place-items-center rounded-full bg-[var(--color-profile-avatar)] text-sm font-semibold text-[#191919];
+  }
+
+  .profile-identity-details {
+    @apply grid min-w-0 gap-1;
+  }
+
+  .profile-identity-details > strong {
+    @apply truncate text-lg;
+  }
+
+  .profile-identity-details p {
+    @apply m-0 truncate text-sm text-[var(--color-muted)];
+  }
+
+  .profile-edit-trigger {
+    @apply inline-flex w-fit cursor-pointer items-center gap-0.5 border-0 bg-transparent p-0 text-sm font-medium text-[var(--color-text)];
+  }
+
+  .profile-stats {
+    @apply overflow-hidden rounded-[1.5rem] bg-[var(--primary)] text-[var(--color-primary-contrast)];
+  }
+
+  .profile-stats article {
+    @apply min-w-0 justify-items-center border-0 border-r border-white/25 bg-transparent px-2 py-4 text-center shadow-none last:border-r-0;
+  }
+
+  .profile-stats strong {
+    @apply text-2xl;
+  }
+
+  .profile-stats span {
+    @apply text-[0.7rem] text-[color-mix(in_srgb,var(--color-primary-contrast)_70%,transparent)];
+  }
+
+  .profile-preferences {
+    @apply overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-raised)];
+  }
+
+  .profile-setting-row {
+    @apply flex min-h-12 w-full cursor-pointer items-center gap-3 border-0 border-b border-[var(--color-border)] bg-transparent px-3 py-2.5 text-left text-[var(--color-text)] last:border-b-0;
+  }
+
+  .profile-setting-row > svg {
+    @apply shrink-0 text-[var(--color-muted)];
+  }
+
+  .profile-setting-copy {
+    @apply grid min-w-0 flex-1 gap-0.5;
+  }
+
+  .profile-setting-copy strong {
+    @apply text-sm font-medium;
+  }
+
+  .profile-setting-copy small {
+    @apply text-xs text-[var(--color-muted)];
+  }
+
+  .profile-switch {
+    @apply relative h-6 w-10 shrink-0 rounded-full bg-[var(--color-border)] transition-colors;
+  }
+
+  .profile-switch > span {
+    @apply absolute left-0.5 top-0.5 size-5 rounded-full bg-[var(--color-surface-raised)] shadow-sm transition-transform;
+  }
+
+  .profile-switch.is-on {
+    @apply bg-[var(--color-accent)];
+  }
+
+  .profile-switch.is-on > span {
+    @apply translate-x-4 bg-[var(--primary)];
+  }
+
+  .profile-setting-value {
+    @apply inline-flex items-center gap-1 text-xs text-[var(--color-muted)];
+  }
+
+  .profile-row-chevron {
+    @apply ml-auto text-[var(--color-muted)];
+  }
+
+  .profile-signout {
+    @apply mx-auto mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border-0 bg-transparent px-4 font-medium text-[var(--color-danger)];
+  }
+
+  .profile-edit-form {
+    @apply grid gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-4;
+  }
+
+  .profile-edit-form label {
+    @apply grid gap-1.5 text-sm font-medium text-[var(--color-text)];
+  }
+
+  .profile-edit-form input {
+    @apply min-h-10 rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] px-3 text-[var(--color-text)];
+  }
+
+  .profile-edit-error,
+  .profile-notice {
+    @apply m-0 text-sm text-[var(--color-danger)];
+  }
+
+  .profile-edit-actions {
+    @apply flex justify-end gap-2;
+  }
+
+  .profile-secondary-button,
+  .profile-save-button {
+    @apply min-h-10 cursor-pointer rounded-lg border border-[var(--color-border)] px-3 text-sm;
+  }
+
+  .profile-secondary-button {
+    @apply bg-[var(--color-surface-raised)] text-[var(--color-text)];
+  }
+
+  .profile-save-button {
+    @apply border-[var(--primary)] bg-[var(--primary)] text-[var(--color-primary-contrast)];
+  }
+
   .upcoming-page {
     @apply gap-4;
   }
