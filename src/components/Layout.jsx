@@ -71,7 +71,7 @@ export function Layout() {
 
       <nav
         aria-label="Primary navigation"
-        className="mobile-bottom-nav fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom))] mb-4 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-md -translate-x-1/2 grid-cols-5 items-center gap-1 rounded-2xl border border-black/10 bg-white/95 p-2 shadow-lg shadow-black/10 backdrop-blur-xl"
+        className="mobile-bottom-nav fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom))] mb-4 left-1/2 z-50 grid w-[calc(100%-4rem)] max-w-md -translate-x-1/2 grid-cols-5 items-center gap-1 rounded-2xl border border-black/10 bg-white/95 p-2 shadow-lg shadow-black/10 backdrop-blur-xl"
       >
         {links.map(({ to, label, icon: Icon }) => (
           <NavLink

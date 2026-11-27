@@ -238,7 +238,7 @@ export function UpcomingPage() {
       </div>
 
       <button
-        className="upc-btn upc-add-mobile"
+        className="upc-btn upc-add-mobile mb-10"
         onClick={() => setShowForm(true)}
         type="button"
       >
