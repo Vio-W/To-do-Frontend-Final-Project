@@ -13,6 +13,7 @@ import { useAuth } from "../hooks/useAuth";
 import { useCategories } from "../hooks/useCategories";
 import { useSettings } from "../hooks/useSettings";
 import { useTasks } from "../hooks/useTasks";
+import { Link } from "react-router-dom";
 
 function Switch({ on }) {
   return (
@@ -63,8 +64,10 @@ export function ProfilePage() {
   return (
     <div className="prf">
       <header className="prf-header">
-        <h1 className="prf-title">Profile</h1>
-        <p className="prf-subtitle">Your preferences and progress</p>
+        <div>
+          <h1 className="app-page-title">Profile</h1>
+          <p className="prf-subtitle">Your preferences and progress</p>
+        </div>
       </header>
 
       <div className="prf-side">

@@ -40,8 +40,11 @@ export function CompletedPage() {
         className: "page-header",
         children: _jsxs("div", {
           children: [
-            _jsx("p", { className: "eyebrow", children: "Finished" }),
-            _jsx("h1", { children: "Completed" }),
+            // _jsx("p", { className: "eyebrow", children: "Finished" }),
+            _jsx("h1", {
+              className: "title font-bold",
+              children: "Completed Tasks",
+            }),
           ],
         }),
       }),

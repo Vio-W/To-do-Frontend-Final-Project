@@ -210,6 +210,11 @@
 @layer components {
   /* ----- Layout bits ----- */
 
+  .app-page-title {
+    @apply m-0 text-[clamp(1.7rem,4vw,2.35rem)] font-bold tracking-[-0.035em];
+    line-height: 1.1;
+  }
+
   .skip-link {
     @apply fixed left-3 top-3 z-20 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-[0.9rem] py-[0.65rem];
     transform: translateY(-160%);
@@ -227,12 +232,13 @@
     @apply relative;
   }
 
-  .layout-avatar {
-    @apply absolute right-4 top-7 z-10;
-  }
-
   .profile-avatar-small {
-    @apply grid size-9 place-items-center rounded-full bg-[var(--color-profile-avatar)] text-sm font-semibold text-[#191919];
+    @apply grid size-9 shrink-0 place-items-center rounded-full bg-[var(--color-profile-avatar)] text-sm font-semibold text-[#191919] no-underline;
+    cursor: pointer;
+    transition: transform 150ms ease;
+  }
+  .profile-avatar-small:hover {
+    transform: scale(1.06);
   }
 
   /* ----- Buttons ----- */
@@ -402,7 +408,7 @@
   }
 
   .page-header {
-    @apply flex min-h-[3.25rem] items-center justify-between gap-4 pr-[3.25rem];
+    @apply flex min-h-[3.25rem] items-center justify-between gap-4;
   }
 
   .page-header > div {
@@ -810,7 +816,6 @@
     padding: 3rem clamp(2rem, 4vw, 3rem);
   }
 
-  .layout-avatar,
   .mobile-bottom-nav {
     display: none;
   }
@@ -823,9 +828,13 @@
     font-size: clamp(1.75rem, 2vw, 2.25rem);
   }
 
-  .page-header {
-    min-height: 0;
-    padding-right: 0;
+  .page-header,
+  .upc-header,
+  .prf-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
   }
 
   .task-list {
@@ -961,18 +970,11 @@
 /* Header */
 
 .upc-header {
-  display: grid;
-  gap: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   min-width: 0;
-  padding-right: 3.5rem; /* room for the floating avatar on phones */
-}
-
-.upc-title {
-  margin: 0;
-  font-size: clamp(1.9rem, 5vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
 }
 
 .upc-subtitle {
@@ -1396,18 +1398,11 @@
 /* Header */
 
 .prf-header {
-  display: grid;
-  gap: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   min-width: 0;
-  padding-right: 3.5rem; /* room for the floating avatar on phones */
-}
-
-.prf-title {
-  margin: 0;
-  font-size: clamp(1.9rem, 5vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
 }
 
 .prf-subtitle {
@@ -1757,34 +1752,24 @@
 }
 
 /* ==========================================================
-   7. FLOATING AVATAR + SAFE AREA 
+   7. MOBILE SPACING + SAFE AREA
    ========================================================== */
 
-@media (min-width: 640px) {
-  .layout-avatar {
-    right: 1.5rem;
-  }
-}
-
-/* Keep content clear of the notch / Dynamic Island */
 @media (max-width: 1023px) {
   .app-main {
-    padding-top: calc(var(--safe-top) + 1.5rem);
+    padding-top: calc(var(--safe-top) + 3rem);
     padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
-  }
-
-  .layout-avatar {
-    top: calc(var(--safe-top) + 2rem);
   }
 }
 
 @media (max-width: 639px) {
   .app-main {
-    padding-left: max(1rem, env(safe-area-inset-left, 0px));
-    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+    padding-left: max(2rem, env(safe-area-inset-left, 0px));
+    padding-right: max(2rem, env(safe-area-inset-right, 0px));
   }
 
-  .layout-avatar {
-    right: max(1rem, env(safe-area-inset-right, 0px));
+  .upc,
+  .prf {
+    padding-inline: 0;
   }
 }
