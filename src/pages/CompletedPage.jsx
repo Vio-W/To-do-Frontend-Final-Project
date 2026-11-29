@@ -42,7 +42,7 @@ export function CompletedPage() {
           children: [
             // _jsx("p", { className: "eyebrow", children: "Finished" }),
             _jsx("h1", {
-              className: "title font-bold",
+              className: "app-page-title",
               children: "Completed Tasks",
             }),
           ],

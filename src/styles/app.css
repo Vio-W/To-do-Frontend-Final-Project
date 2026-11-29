@@ -232,8 +232,8 @@
   /* ----- Layout bits ----- */
 
   .app-page-title {
-    @apply m-0 text-[clamp(1.7rem,4vw,2.35rem)] font-bold tracking-[-0.035em];
-    line-height: 1.1;
+    @apply m-0 text-[clamp(1.5rem,3.5vw,2rem)] font-bold tracking-[-0.035em];
+    line-height: 1.15;
   }
 
   .skip-link {
@@ -418,10 +418,6 @@
   .page h3,
   .page p {
     @apply mt-0;
-  }
-
-  .page h1 {
-    @apply mb-0 text-[clamp(1.7rem,4vw,2.35rem)] tracking-[-0.035em];
   }
 
   .page h2 {
@@ -843,10 +839,6 @@
 
   .page {
     gap: var(--desktop-page-gap);
-  }
-
-  .page h1 {
-    font-size: clamp(1.75rem, 2vw, 2.25rem);
   }
 
   .page-header,
@@ -1785,8 +1777,8 @@
 
 @media (max-width: 639px) {
   .app-main {
-    padding-left: max(2rem, env(safe-area-inset-left, 0px));
-    padding-right: max(2rem, env(safe-area-inset-right, 0px));
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
   }
 
   .upc,

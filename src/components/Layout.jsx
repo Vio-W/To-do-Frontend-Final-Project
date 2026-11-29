@@ -36,13 +36,13 @@ export function Layout() {
             />
             <span className="text-2xl">Nudge</span>
           </Link>
-          <div
-            aria-label={`${user?.name || "User"} avatar`}
+          <Link
+            aria-label={`${user?.name || "Your"} profile`}
             className="profile-avatar-small"
-            role="img"
+            to="/profile"
           >
             {initial}
-          </div>
+          </Link>
         </div>
         <nav aria-label="Primary navigation" className="desktop-sidebar-nav">
           {links.map(({ to, label, icon: Icon }) => (
@@ -73,27 +73,48 @@ export function Layout() {
 
       <nav
         aria-label="Primary navigation"
-        className="mobile-bottom-nav fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom))] mb-4 left-1/2 z-50 grid w-[calc(100%-4rem)] max-w-md -translate-x-1/2 grid-cols-5 items-center gap-1 rounded-2xl border border-black/10 bg-white/95 p-2 shadow-lg shadow-black/10 backdrop-blur-xl"
+        className="mobile-bottom-nav fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+1.25rem)] z-50 mx-auto flex w-[calc(100%-3rem)] max-w-md items-center gap-1 rounded-full bg-primary p-2 text-primary-contrast shadow-xl shadow-black/25 ring-1 ring-black/10 lg:hidden"
       >
         {links.map(({ to, label, icon: Icon }) => (
           <NavLink
             aria-label={label}
             className={({ isActive }) =>
-              isActive
-                ? "flex h-14 flex-col items-center justify-center gap-1 rounded-xl bg-primary text-primary-contrast transition-colors"
-                : "flex h-14 flex-col items-center justify-center gap-1 rounded-xl text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900"
+              [
+                "flex h-11 basis-11 shrink-0 items-center justify-center overflow-hidden rounded-full",
+                "transition-[flex-grow,background-color,color,transform] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
+                "outline-offset-2 focus-visible:outline-2 focus-visible:outline-primary-contrast active:scale-95 motion-reduce:transition-none",
+                isActive
+                  ? "grow bg-primary-contrast text-primary"
+                  : "grow-0 text-primary-contrast/70 hover:bg-primary-contrast/15 hover:text-primary-contrast",
+              ].join(" ")
             }
             end={to === "/"}
             key={to}
-            to={to}
             title={label}
+            to={to}
           >
-            <Icon
-              aria-hidden="true"
-              className="size-5 shrink-0"
-              strokeWidth={2}
-            />
-            <span className="text-xs font-medium leading-none">{label}</span>
+            {({ isActive }) => (
+              <>
+                <Icon
+                  aria-hidden="true"
+                  className="size-5 shrink-0"
+                  strokeWidth={2}
+                />
+                <span
+                  aria-hidden="true"
+                  className={[
+                    "overflow-hidden whitespace-nowrap text-sm font-semibold",
+                    "transition-[max-width,margin,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
+                    "max-[339px]:hidden",
+                    isActive
+                      ? "ml-1.5 max-w-24 opacity-100"
+                      : "ml-0 max-w-0 opacity-0",
+                  ].join(" ")}
+                >
+                  {label}
+                </span>
+              </>
+            )}
           </NavLink>
         ))}
       </nav>

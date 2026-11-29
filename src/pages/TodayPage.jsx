@@ -3,10 +3,8 @@ import { TaskForm } from "../components/TaskForm";
 import { TaskList } from "../components/TaskList";
 import { useTasks } from "../hooks/useTasks";
 import { toDateKey } from "../utils/date";
-import { Link, useOutletContext } from "react-router-dom";
 
 export function TodayPage() {
-  const { initial } = useOutletContext();
   const { tasks } = useTasks();
   const [showForm, setShowForm] = useState(false);
   const today = toDateKey(new Date());
@@ -23,14 +21,6 @@ export function TodayPage() {
     <div className="page today-page">
       <header className="page-header">
         <h1 className="app-page-title">My tasks</h1>
-
-        <Link
-          to="/profile"
-          aria-label="Go to profile"
-          className="profile-avatar-small"
-        >
-          {initial}
-        </Link>
       </header>
 
       <section

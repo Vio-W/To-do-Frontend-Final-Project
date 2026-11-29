@@ -4,7 +4,6 @@ import { TaskItem } from "../components/TaskItem";
 import { useTasks } from "../hooks/useTasks";
 import { addDays, toDateKey } from "../utils/date";
 import { Calendar } from "@/components/ui/calendar";
-import { Link, useOutletContext } from "react-router-dom";
 
 const shortDateFormatter = new Intl.DateTimeFormat(undefined, {
   month: "short",
@@ -31,7 +30,6 @@ function getDayLabel(dateKey, todayKey, tomorrowKey) {
 }
 
 export function UpcomingPage() {
-  const { initial } = useOutletContext();
   const { tasks } = useTasks();
   const [range, setRange] = useState("week");
   const [today] = useState(() => new Date());
@@ -109,14 +107,6 @@ export function UpcomingPage() {
     <div className="upc">
       <header className="upc-header">
         <h1 className="app-page-title">Plan a little ahead</h1>
-
-        <Link
-          to="/profile"
-          aria-label="Go to profile"
-          className="profile-avatar-small"
-        >
-          {initial}
-        </Link>
       </header>
 
       <section aria-label="Choose a date" className="upc-card">
