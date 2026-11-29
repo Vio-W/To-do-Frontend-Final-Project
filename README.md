@@ -33,7 +33,7 @@ exists only for this demo project.
 
 ## Live deployment
 
-Public URL: **_To be added after deployment_**
+Public URL: https://nudge-todo-sooty.vercel.app
 
 ## Getting started
 
