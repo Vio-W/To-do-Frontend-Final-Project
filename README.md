@@ -28,6 +28,13 @@ Authentication is a frontend demo only. Account data, including passwords, is
 stored in `localStorage`, so it is not suitable for real accounts or sensitive
 data.
 
+The demo passwords are stored as plain text. This is deliberately insecure and
+exists only for this demo project.
+
+## Live deployment
+
+Public URL: **_To be added after deployment_**
+
 ## Getting started
 
 Requires Node.js 20 or newer.
@@ -55,6 +62,8 @@ exits successfully when no tests are found.
 | `/categories` | Categories | Signed in |
 | `/categories/:id` | Category detail | Signed in |
 | `/profile` | Profile and preferences | Signed in |
+| `/tasks/new` | Create task | Signed in |
+| `/tasks/:id/edit` | Edit task | Signed in |
 | `*` | Not found | — |
 
 Tasks can be added from Today, Upcoming, or a category. Select a task to edit
@@ -65,6 +74,7 @@ or delete it.
 ```text
 src/
   components/   Shared layout, route guard, task form, task item, and task list
+  components/ui/ Shadcn and low-level reusable UI components
   context/      Auth, task, category, and settings providers
   hooks/        Context hooks and localStorage persistence
   pages/        Route-level views, including login and signup
@@ -82,6 +92,13 @@ derived from the stored task list.
 
 ## Deployment
 
-Build with `npm run build`; the production output is in `dist`. `vercel.json`
-and `public/_redirects` provide SPA route fallbacks for Vercel and hosts that
-support the `_redirects` convention.
+Build with `npm run build`; the production output is in `dist`.
+`vercel.json` rewrites all routes to `/`, allowing React Router routes to work
+when the page is refreshed.
+
+After deployment, verify:
+
+- The public URL opens successfully
+- Direct navigation works on `/upcoming`, `/completed`, `/categories`, and `/profile`
+- Refreshing a direct route does not show a 404
+- Tasks, categories, settings, and the signed-in demo user persist after refresh

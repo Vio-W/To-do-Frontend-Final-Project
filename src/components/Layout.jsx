@@ -5,7 +5,7 @@ import {
   House,
   UserRound,
 } from "lucide-react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { Link, NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
 const links = [
@@ -18,7 +18,6 @@ const links = [
 
 export function Layout() {
   const { user } = useAuth();
-  const { pathname } = useLocation();
   const initial = user?.name?.trim().charAt(0).toUpperCase() || "U";
 
   return (
@@ -51,8 +50,9 @@ export function Layout() {
               to={to}
               className="desktop-sidebar-link"
             >
-              <Icon aria-hidden="true" size={19} strokeWidth={2} />
-              <span>{label}</span>
+              <Icon className="size-5 shrink-0" />
+
+              <span className="text-sm font-medium">{label}</span>
             </NavLink>
           ))}
         </nav>
@@ -66,43 +66,32 @@ export function Layout() {
         className="app-main mx-auto min-h-dvh w-full max-w-2xl px-4 pb-28 pt-5 sm:px-6"
         id="main-content"
       >
-        <Outlet />
-        {pathname !== "/profile" && (
-          <div
-            aria-label={`${user?.name || "User"} avatar`}
-            className="profile-avatar-small layout-avatar"
-            role="img"
-          >
-            {initial}
-          </div>
-        )}
+        <Outlet context={{ initial }} />
       </main>
 
       <nav
         aria-label="Primary navigation"
-        className="mobile-bottom-nav fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-50 grid w-[calc(100%-1rem)] max-w-[26rem] -translate-x-1/2 grid-cols-5 items-center gap-1 rounded-full bg-primary p-1.5 text-primary-contrast"
+        className="mobile-bottom-nav fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom))] mb-4 left-1/2 z-50 grid w-[calc(100%-4rem)] max-w-md -translate-x-1/2 grid-cols-5 items-center gap-1 rounded-2xl border border-black/10 bg-white/95 p-2 shadow-lg shadow-black/10 backdrop-blur-xl"
       >
         {links.map(({ to, label, icon: Icon }) => (
           <NavLink
             aria-label={label}
             className={({ isActive }) =>
               isActive
-                ? "flex h-11 w-full min-w-0 items-center justify-center gap-1 rounded-full bg-primary-contrast px-1 text-[0.65rem] font-medium text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-contrast"
-                : "flex h-11 w-full min-w-0 items-center justify-center rounded-full text-primary-contrast transition-colors hover:bg-primary-contrast hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-contrast"
+                ? "flex h-14 flex-col items-center justify-center gap-1 rounded-xl bg-primary text-primary-contrast transition-colors"
+                : "flex h-14 flex-col items-center justify-center gap-1 rounded-xl text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900"
             }
             end={to === "/"}
             key={to}
-            title={label}
             to={to}
+            title={label}
           >
-            {({ isActive }) => (
-              <>
-                <Icon aria-hidden="true" size={17} strokeWidth={2} />
-                <span className={isActive ? "inline" : "sr-only"}>
-                  {label}
-                </span>
-              </>
-            )}
+            <Icon
+              aria-hidden="true"
+              className="size-5 shrink-0"
+              strokeWidth={2}
+            />
+            <span className="text-xs font-medium leading-none">{label}</span>
           </NavLink>
         ))}
       </nav>
