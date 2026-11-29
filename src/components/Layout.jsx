@@ -29,10 +29,12 @@ export function Layout() {
             className="desktop-sidebar-brand"
             to="/"
           >
-            <span aria-hidden="true" className="brand-mark">
-              N
-            </span>
-            <span>Nudge</span>
+            <img
+              src="/nudge-icon.svg"
+              alt=""
+              className="size-8 object-contain"
+            />
+            <span className="text-2xl">Nudge</span>
           </Link>
           <div
             aria-label={`${user?.name || "User"} avatar`}
