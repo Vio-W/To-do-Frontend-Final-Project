@@ -119,16 +119,16 @@ export function SignupPage() {
       </aside>
 
       {/* Form */}
-      <section className="flex flex-col px-8 pb-4 pt-4 sm:px-10 lg:justify-center">
-        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center lg:justify-center lg:flex-none">
+      <section className="flex min-h-dvh flex-col px-8 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(2rem,env(safe-area-inset-top))] sm:px-10">
+        <div className="m-auto flex w-full max-w-md flex-col">
           <img
             src="/nudge-icon.svg"
             alt="Nudge"
-            className="mt-18 mb-4 size-10 self-center rounded-xl lg:hidden"
+            className="mb-4 size-10 self-center rounded-xl lg:hidden"
           />
 
-          <header className="mt-2 lg:mt-0">
-            <h1 className="mt-0 sm:mt-5 text-2xl text-center font-extrabold tracking-tight sm:text-4xl">
+          <header>
+            <h1 className="text-center text-2xl font-extrabold tracking-tight sm:text-4xl">
               Create your account
             </h1>
             <p className="mb-5 mt-2 text-center text-sm text-neutral-600 sm:text-base">
@@ -139,7 +139,7 @@ export function SignupPage() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="mt-2 flex flex-col gap-3 sm:mt-6 sm:gap-4"
+            className="mt-5 flex flex-col gap-3 sm:gap-4"
           >
             <div className="grid gap-2">
               <Label
@@ -331,7 +331,7 @@ export function SignupPage() {
             </div>
           </form>
 
-          <p className="mt-2 pt-3 text-center text-sm text-neutral-600 lg:mt-8 lg:pt-0">
+          <p className="mt-6 text-center text-sm text-neutral-600">
             Already have an account?{" "}
             <Link
               to="/login"
