@@ -1317,6 +1317,19 @@
   opacity: 0.88;
 }
 
+:root[data-theme="dark"] .upc-btn,
+:root[data-theme="dark"] .upc-segment button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--primary-contrast);
+}
+:root[data-theme="dark"] .upc-picker .rdp-selected .rdp-day_button,
+:root[data-theme="dark"]
+  .upc-picker
+  .rdp-day_button[data-selected-single="true"] {
+  background: var(--accent);
+  color: var(--primary-contrast);
+}
+
 .upc-add {
   display: none;
 }
